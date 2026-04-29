@@ -1,0 +1,204 @@
+/* App.css - Restaurado con Estilo Oscuro en Formulario */
+
+:root {
+  --color-tienda: #2b3445;
+  --acento-tienda: #e94560;
+  --fondo-claro: #f6f9fc;
+  --blanco: #ffffff;
+  --borde: #ebeef2;
+  /* Color oscuro para inputs */
+  --bg-input: #333333; 
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #eeeeee;
+  background-image: radial-gradient(var(--color-tienda) 0.5px, transparent 0.5px);
+  background-size: 15px 15px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  max-width: 450px;
+  width: 90%;
+  margin: 20px auto;
+  padding: 40px;
+  background: #fffffff2;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  color: var(--color-tienda);
+  font-size: 1.8rem;
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.contador {
+  background: #fff0f1;
+  color: var(--acento-tienda);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+/* FORMULARIO - VOLVEMOS AL COLOR OSCURO */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 35px;
+}
+
+input {
+  padding: 14px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: var(--bg-input); /* Fondo oscuro */
+  color: #ffffff; /* Letra blanca para que se vea */
+  transition: all 0.2s;
+}
+
+/* Cambia el color del texto de ayuda (placeholder) para que se vea en el fondo oscuro */
+input::placeholder {
+  color: #aaa;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--acento-tienda);
+  box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+}
+
+button {
+  background: var(--color-tienda);
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #1a202c;
+}
+
+/* LISTA Y GESTIÓN DE ÍTEMS */
+.lista-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #fafbfc;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.item-nombre {
+  font-size: 1.1rem;
+  color: var(--color-tienda);
+  font-weight: 600;
+}
+
+.controles-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #eeeeee;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.btn-qty {
+  background: white;
+  color: var(--color-tienda);
+  border: 1px solid #cccccc;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 6px;
+}
+
+.item-cantidad {
+  font-weight: bold;
+  min-width: 20px;
+  text-align: center;
+  color: var(--color-tienda);
+}
+
+.btn-eliminar {
+  background: #fff5f5;
+  color: #ff4d4d;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  border: 1px solid #ffcccc;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ESTADO COMPRADO */
+.item.comprado .item-nombre {
+  text-decoration: line-through;
+}
+
+.item.comprado .item-cantidad,
+.item.comprado .btn-qty,
+.item.comprado .item-nombre,
+.item.comprado .controles-cantidad {
+  color: #aaa;
+  opacity: 0.7;
+}
+
+/* Carrito al final */
+.img-carrito-mini {
+  width: 175px;
+  height: auto;
+  display: block;
+  margin: 25px auto 0;
+  opacity: 0.8;
+}
