@@ -43,7 +43,16 @@ h1 {
   text-align: center;
   line-height: 1.2;
 }
-
+h1 {
+  color: var(--color-tienda);
+  font-size: 1.8rem;
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-align: center;
+  line-height: 1.2;
+  text-decoration: underline; /* Agrega el subrayado */
+  text-decoration-color: #000000; /* Lo pone específicamente en negro */
+}
 .contador {
   background: #fff0f1;
   color: var(--acento-tienda);
